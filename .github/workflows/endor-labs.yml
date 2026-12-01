@@ -41,8 +41,8 @@ jobs:
           java-version: '17'
           cache: maven
 
-      - name: Resolve Maven dependencies
-        run: mvn -B dependency:resolve
+      - name: Build Maven project
+        run: mvn -B install -DskipTests
 
       - name: Endor Labs scan
         uses: endorlabs/github-action@v1
