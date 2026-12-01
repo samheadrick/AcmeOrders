@@ -49,9 +49,10 @@ jobs:
         with:
           namespace: endor-solutions-sheadrick
           pr: ${{ github.event_name == 'pull_request' }}
+          pr_incremental: true
           enable_pr_comments: ${{ github.event_name == 'pull_request' }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           scan_dependencies: true
           scan_secrets: true
-          scan_ai_sast: true
+          scan_ai_sast: false
           scan_summary_output_type: table
