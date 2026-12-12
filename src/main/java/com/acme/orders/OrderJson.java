@@ -1,12 +1,12 @@
 package com.acme.orders;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.Map;
+
 public class OrderJson {
+    private static final ObjectMapper MAPPER = new ObjectMapper();
 
-    public static String toJson(String orderId) {
-        return "{\"orderId\":\"" + orderId + "\"}";
-    }
-
-    public static void main(String[] args) {
-        System.out.println(toJson("ORD-1001"));
+    public static Map<?, ?> parse(String json) throws Exception {
+        return MAPPER.readValue(json, Map.class);
     }
 }
